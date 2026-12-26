@@ -1,0 +1,611 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\sg}{\sigma}
+\newcommand{\us}{u^\star}
+\newcommand{\vs}{v^\star}
+\newcommand{\ii}{\mathrm i}
+\hypersetup{pdftitle={Long-time limits of Dunkl and Bessel processes on and off the walls},pdfauthor={Zhouding Liu}}
+\title[Dunkl and Bessel processes on and off the walls]{Long-time limits of Dunkl and Bessel processes\\ on and off the walls}
+\subjclass[2020]{Primary 60J25, 60F05. Secondary 33C52, 60F15, 60J60}
+\keywords{Dunkl process, Bessel process, singular drift, Weyl chamber, time inversion, total variation, reflection group}
+\begin{document}
+\begin{abstract}
+We identify the fluctuations of Dunkl and Bessel processes with arbitrary
+drift. From a fixed start the entire centered path after time $T$ is
+within $O(T^{-1/2})$ in total variation of a driftless process for the
+roots perpendicular to the drift. We give the first correction and the
+asymptotic probability of leaving a fixed cone about the drift at late
+times. For starting points of order $T$ we obtain a finite mixture
+determined by shortest paths on two reflection orbits. This removes the
+geometric restriction in Voit's Gaussian limit theorem within a chamber
+and describes what happens across chambers. On a wall we give the
+limiting density and an example in which even a single squared coordinate
+has no gamma distribution. Time inversion gives the strong law for every
+drift.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A Dunkl process can jump by reflection across a hyperplane. With a
+regular drift, its long-time fluctuations from a fixed start are Gaussian
+\cite[Theorem 1.3]{V}. What remains of the reflections when the drift lies
+on several hyperplanes? We show that precisely the reflections fixing
+the drift remain in the limiting path law. The comparison is in total
+variation on an unbounded time interval. At a linearly moving starting
+point a second phenomenon occurs. Several centers a distance of order
+$T$ apart can each carry positive limiting mass.
+
+Voit \cite[after Corollary 1.8]{V} conjectured an almost sure law of
+large numbers and proposed a multivariate chi-square description for
+squared fluctuations on chamber walls. He also asked about relaxing
+the restrictions on the moving starting points of \cite[Theorem 1.5]{V}
+and about the Bessel analogue just before \cite[Example 2.5]{V}.
+The strong law follows directly from the time inversion of Gallardo
+and Yor \cite{GY}. We address the distributional questions by a local
+change of measure and a finite system of differential equations.
+
+\subsection{Notation}
+Let $R$ be a finite reduced root system in $\R^d$, $W$ its reflection
+group, $R_+$ a positive system and $C$ the corresponding closed chamber.
+We allow a fixed subspace. Write $\sg_\alpha$ for orthogonal reflection
+in $\alpha^\perp$, $k_\alpha\ge0$ for a $W$-invariant multiplicity,
+and put
+\[
+ w(y)=\prod_{\alpha\in R_+}|\ip{\alpha}{y}|^{2k_\alpha},
+ \qquad \gamma=\sum_{\alpha\in R_+}k_\alpha .
+\]
+Let $E(y,x)$ be the Dunkl kernel and
+$J(y,x)=|W|^{-1}\sum_{g\in W}E(gy,x)$ the generalized Bessel function.
+We use the real exponential convention. In both cases write $F$ for
+the kernel, $F=E$ on $\R^d$ and $F=J$ on $C$.
+The process $X^{x,\lambda}$ with start $x$ and drift $\lambda$ has
+transition density from $a$ to $y$ in time $t$ given by
+\begin{equation}\label{dens}
+ c_F t^{-d/2-\gamma}e^{-(|a|^2+|y|^2)/(2t)-t|\lambda|^2/2}
+ w(y) F(a/t,y)\frac{F(y,\lambda)}{F(a,\lambda)} .
+\end{equation}
+Here $c_F$ normalizes $e^{-|y|^2/2}w(y)$ on the corresponding space.
+Both $x$ and $\lambda$ belong to that space. These densities specify
+the c\`adl\`ag Dunkl and continuous Bessel processes of
+\cite{GY,V0,V}. We use the driftless generator and the change of
+measure in \eqref{dens} throughout.
+
+For a vector $v$ put
+\[
+ R_v=\{\alpha\in R:\ip{\alpha}{v}=0\},\qquad
+ C_v=\{z:\ip{\alpha}{z}\ge0\text{ for every }\alpha\in R_v\cap R_+\},
+\]
+and let $w_v$ be the product defining $w$ over $R_v\cap R_+$ only.
+Write $Z^v$ for the driftless process from zero for $R_v$ in the same
+ambient space, with the restricted multiplicities. Use its Dunkl version
+for $F=E$ and its Bessel version on $C_v$ for $F=J$ and $v\in C$.
+Its time-one density is proportional to
+\begin{equation}\label{residual}
+ e^{-|z|^2/2}w_v(z)
+\end{equation}
+on the indicated space. The orthogonal complement of the span of $R_v$
+contributes an independent Brownian motion.
+
+\begin{theorem}\label{tail}
+For every fixed $x,\lambda$, almost surely
+$X_t^{x,\lambda}/t\to\lambda$. Define
+\[
+ h(y)=\prod_{\alpha\in R_+\setminus R_\lambda}
+                   |\ip{\alpha}{y}|^{k_\alpha},\qquad
+ b=\left.\nabla_y\log\big(h(y)F(y,x)\big)\right|_{y=\lambda}.
+\]
+For every measurable functional $f$ of paths on $[T,\infty)$ with
+$|f|\le1$, writing $Z=Z^\lambda$, we have uniformly in $f$
+\begin{align}
+ \E f\big((X_t^{x,\lambda}-t\lambda)_{t\ge T}\big)
+   &=\E\left[\left(1+\frac{\ip{b}{Z_T}}{T}\right)
+                    f\big((Z_t)_{t\ge T}\big)\right]+O(T^{-1}).
+                                                        \label{tailform}
+\end{align}
+In particular the total variation distance to the driftless subsystem
+path is $O(T^{-1/2})$, and is of exact order $T^{-1/2}$ when $b\ne0$.
+For the Dunkl process and each sufficiently small fixed $r>0$,
+\begin{equation}\label{late}
+ \Pp\left\{\sup_{t\ge T}|X_t^{x,\lambda}/t-\lambda|>r\right\}
+ =\frac1T\sum_{\alpha\in R_+\setminus R_\lambda}
+ \frac{k_\alpha|\alpha|^2}{2\ip{\alpha}{\lambda}^2}
+ \frac{E(\sg_\alpha\lambda,x)}{E(\lambda,x)}+O(T^{-3/2}).
+\end{equation}
+\end{theorem}
+
+Thus on any interval $s\ge a>0$ the path
+$(X_{Ts}^{x,\lambda}-Ts\lambda)/\sqrt T$ converges in total variation
+to $Z^\lambda$ by scaling. In particular \eqref{residual} gives the
+limiting density even on intersections of walls. Section~\ref{example}
+explains the distinction between radial and coordinate squares.
+
+\begin{theorem}\label{common}
+For starting point $Tu$ and drift $v$ in a common closed chamber,
+\begin{equation}\label{move}
+ \left\|\Law\left(\frac{X_T^{Tu,v}-T(u+v)}{\sqrt T}\right)-
+            \Law(Z^{u+v}_1)\right\|_{\TV}=O(T^{-1/2}).
+\end{equation}
+For the Bessel process take $u,v\in C$. For the Dunkl process the
+chambers here may be taken for the roots of positive multiplicity only.
+If $u,v$ belong to no common such closed chamber, then
+$|X_T^{Tu,v}-T(u+v)|/\sqrt T\to\infty$ in probability.
+\end{theorem}
+
+In particular the standard Gaussian limit at the displayed center
+for the Dunkl process holds exactly when the two vectors share a closed
+chamber for the positive multiplicities and no positive-multiplicity
+wall contains both vectors. Theorem~\ref{mixture} below determines the
+other centers and their probabilities.
+
+\section{Time inversion and a local change of measure}
+
+We start with the time inversion identity, a feature of these processes
+already present in \cite[Corollary 2.3 and Section 3]{GY}. On positive
+times,
+\begin{equation}\label{inv}
+ (sX_{1/s}^{x,\lambda})_{s>0}\ \stackrel{\rm f.d.}{=}\
+ (X_s^{\lambda,x})_{s>0}.
+\end{equation}
+Indeed the one-time density transforms by \eqref{dens}, homogeneity of
+$w$, and symmetry and scaling of $F$. For $0<s<t$ the joint density
+at $(y,z)$ on the left is
+\[
+ (st)^{-d}p_{1/t}^{\lambda}(x,z/t)
+             p_{1/s-1/t}^{\lambda}(z/t,y/s)
+       =p_s^x(\lambda,y)p_{t-s}^x(y,z),
+\]
+where $p$ denotes \eqref{dens} with the indicated drift. This follows
+by cancelling the kernel quotients and using $F(ca,b)=F(a,cb)$.
+The two-time identity gives the finite-dimensional one by the Markov
+property in reverse order. For path laws take left limits before
+reversing time, which gives a c\`adl\`ag version. There are no jumps
+at fixed deterministic times by stochastic continuity. On rational times
+the right side converges to $\lambda$ almost surely as $s\downarrow0$.
+Right continuity of the original path extends the resulting strong law
+from rational times to all times. In particular inversion of a driftless
+process from zero gives the same law.
+
+\subsection{Localization at a face}
+
+Let $Y$ be the driftless full Dunkl process from $\lambda$. We use the
+generator on smooth compactly supported functions
+\begin{equation}\label{A}
+ \A f(y)=\tfrac12\Delta f(y)+\sum_{\alpha\in R_+} k_\alpha
+ \left(\frac{\ip{\alpha}{\nabla f(y)}}{\ip{\alpha}{y}}
+ +\frac{|\alpha|^2}{2}
+   \frac{f(\sg_\alpha y)-f(y)}{\ip{\alpha}{y}^2}\right)
+\end{equation}
+with the continuous extension on the walls. Let $\A_0$ be the generator
+for $R_\lambda$, in coordinates centered at $\lambda$. Translation
+along $\lambda$ leaves this operator unchanged. Choose $r_0>0$ so small
+that the balls of radius $4r_0$ about the distinct points of $W\lambda$
+are disjoint and that $B(\lambda,4r_0)$ avoids all walls not containing
+$\lambda$. Vacuous restrictions are ignored. On this ball $h$ is smooth,
+strictly positive and invariant under the group of $R_\lambda$. Set
+\[
+ q(y)=\sum_{\alpha\in R_+\setminus R_\lambda}
+             \frac{k_\alpha|\alpha|^2}{2\ip{\alpha}{y}^2},\qquad
+ V(y)=q(y)+\frac{\A_0 h(y)}{h(y)} .
+\]
+Both are smooth and bounded on the smaller closed ball of radius $2r_0$.
+For a smooth function $f$ supported in $B(\lambda,2r_0)$,
+\begin{equation}\label{gauge}
+ \A f=h^{-1}\A_0(hf)-Vf\qquad\text{on }B(\lambda,r_0).
+\end{equation}
+Indeed the reflections outside $R_\lambda$ send this ball away from
+the support, giving the killing term $-qf$. Their first derivatives
+give $\nabla\log h\cdot\nabla f$. The other reflections preserve $h$,
+so the product rule gives \eqref{gauge} also on the walls.
+
+
+\begin{lemma}\label{local}
+Fix $0<r<r_0$ and write $\tau$ for first exit from $B(\lambda,r)$.
+On $\{\tau>s\}$ the path law of $Y$ through time $s$, relative to
+that of $\lambda+Z$ restricted to the same event, has density
+\begin{equation}\label{RN}
+ \frac{h(\lambda+Z_s)}{h(\lambda)}
+       \exp\left(-\int_0^s V(\lambda+Z_a)\,\dd a\right).
+\end{equation}
+Here $Z$ is the Dunkl version of $Z^\lambda$.
+\end{lemma}
+\begin{proof}
+Choose a smooth nonnegative cutoff $\psi$ supported in $B(\lambda,2r_0)$
+and equal to $1/h$ on a neighborhood of $\overline B(\lambda,r_0)$.
+By \eqref{gauge} and the stopped generator martingale,
+\[
+ M_t=h(\lambda)\psi(Y_{t\wedge\tau})
+         \exp\left(\int_0^{t\wedge\tau}V(Y_a)\,\dd a\right)
+\]
+is a martingale, bounded on each bounded time interval. The projection
+of $Y$ onto a closed chamber is continuous \cite{GY}. Hence
+$\ddist(Y_t,W\lambda)$ is continuous. At exit, $Y_\tau$ either lies
+on the local sphere or within distance $r$ of another orbit point.
+In the latter case $M_\tau=0$.
+
+Under the law tilted by $M$, exit therefore occurs on the local sphere.
+Applying the same stopped formula to $\psi f$ shows that
+\[
+ f(Y_{t\wedge\tau})-f(\lambda)-
+       \int_0^{t\wedge\tau}\A_0 f(Y_a)\,\dd a
+\]
+is a martingale under the new law. In detail the drift of
+$M_t f(Y_{t\wedge\tau})$ before stopping is $M_t\A_0 f(Y_t)$
+by \eqref{gauge}, which proves the claim by conditional expectation.
+
+For clarity, uniqueness for this stopped problem follows by appending
+a fresh subsystem process from the exit point, also appending at the
+fixed end of the observation interval if necessary. The concatenation
+solves the full martingale problem for $\A_0$ from $\lambda$ by
+conditioning at the joining time. After translation to zero, this problem
+determines the driftless Dunkl law. Indeed testing with the subsystem
+kernel $E_0(\cdot,\ii z)$ gives the martingales
+$e^{|z|^2t/2}E_0(\cdot,\ii z)$ of \cite[Proposition 4.1]{V0}.
+One can first stop on balls and use invariant cutoffs, then remove the
+stops since $|E_0(\cdot,\ii z)|\le1$ by \cite{R}. The same characterization
+holds with a fixed subspace, by the ordinary Fourier transform there.
+This identifies the stopped tilted law. Inverting $M_s$ on survival
+gives \eqref{RN}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tail}]
+By \eqref{inv} it suffices to study the process from $\lambda$ with
+drift $x$ on $[0,s]$, $s=1/T$. For the Dunkl process the drift is obtained
+by multiplying the path density through time $s$ by
+$e^{-s|x|^2/2}E(Y_s,x)/E(\lambda,x)$, by telescoping \eqref{dens}.
+For the Bessel process use the same full process $Y$, multiply by
+the corresponding factor with $J$, and project onto $C$. This follows
+from the driftless projection and invariance of $J$. In the ball this
+projection is $\lambda$ plus the subsystem projection of $Y-\lambda$
+onto $C_\lambda$, since the other walls are separated from the ball.
+
+In the notation of Lemma~\ref{local} the combined weight on survival is
+\begin{equation}\label{total}
+ D_s=\frac{H(\lambda+Z_s)}{H(\lambda)}
+       \exp\left(-\int_0^s U(\lambda+Z_a)\,\dd a\right),\qquad
+ H=h F(\cdot,x),\qquad U=V+|x|^2/2 .
+\end{equation}
+Here $Z$ is still the full-space subsystem process. Its norm is a
+Bessel process of dimension $d+2\sum_{\alpha\in R_\lambda\cap R_+}k_\alpha$
+\cite{GY}. In particular $\E\sup_{a\le s}|Z_a|^m=O(s^{m/2})$ for every
+$m>0$, by scaling and the maximal inequality for powers of its squared
+norm. Its exit probability by time $s$ is smaller than any fixed power
+of $s$ as $s\downarrow0$.
+
+Taylor expansion of \eqref{total} thus gives, in $L^1$ under the
+subsystem law,
+\[
+ \ind_{\{\tau>s\}}D_s=1+\ip{b}{Z_s}+O_{L^1}(s).
+\]
+Since the driftless subsystem has mean zero, the omitted paths under
+the full tilted law have total probability $O(s)$. For $J$ the vector
+$b$ is fixed by the subsystem group, so the linear term also uses
+the projected endpoint. Now invert time. The centered process is obtained
+from the small-time displacement by $z\mapsto (t z_{1/t})_{t\ge T}$
+with the left-limit convention above. The corresponding image of the
+subsystem law is its own tail law. Under this map the displacement at $s$
+is the value at $T$ divided by $T$. This proves \eqref{tailform}.
+If $b\ne0$, testing by the sign of the endpoint projection gives the
+matching lower order, since $\E|\ip{b}{Z_1}|>0$ by \eqref{residual}.
+
+For \eqref{late} take $F=E$. A second expansion, with smooth cutoffs
+outside the ball, gives
+\begin{equation}\label{second}
+ \E[\ind_{\{\tau>s\}}D_s]
+ =1+s\left(\frac{\A_0 H(\lambda)}{H(\lambda)}-U(\lambda)\right)
+      +O(s^{3/2}).
+\end{equation}
+Indeed in the integrated potential the error in replacing $U$ by its
+initial value is $O(s^{3/2})$ in mean. For the smooth endpoint function
+apply the generator formula once and use local Lipschitz continuity
+of $\A_0 H$ and the maximal moment bound. The latter continuity follows
+by Taylor expansion in each normal direction in \eqref{A}.
+The full kernel satisfies $\A E(\cdot,x)=|x|^2 E(\cdot,x)/2$.
+Applying \eqref{gauge} to its cutoff adds back, in the full generator,
+the missing reflected values at $\sg_\alpha\lambda$ for
+$\alpha\notin R_\lambda$. Thus the coefficient of $s$ in
+\eqref{second} is the negative of the sum in \eqref{late}.
+The expansion is independent of the chosen small radius. Sandwiching
+the strict supremum event between exits at two nearby radii and using
+\eqref{inv} proves \eqref{late}.
+\end{proof}
+
+\section{A system on a reflection orbit}
+
+We turn to starting points $Tu$. In the Dunkl case we may remove
+all roots with zero multiplicity. The remaining roots form a root
+system, and neither the kernel nor the generator changes. In this case
+we use $R,W,C$ for the resulting system, group and one of its closed
+chambers. For the Bessel case we retain all roots.
+
+Take $a,b\in C$, put $m=a+b$ and consider the orbit $\Orb=Wa$.
+For $c\in\Orb$ put $\delta_c(z)=\ip{a-c}{z}$. When $c\ne a$,
+\begin{equation}\label{gap}
+ \delta_c(m)\ge |a-c|^2/2>0
+\end{equation}
+since $\ip{a}{b}\ge\ip{c}{b}$. We use here the elementary chamber
+property that reflecting a vector towards the chamber cannot decrease
+its inner product with a chamber point. Equality of the maximal inner
+product for two vectors holds precisely when they lie in a common closed
+chamber. Indeed with one vector in $C$, a maximizing second vector has
+no strictly opposite root signs to the first, by testing every reflection.
+A small positive generic perturbation of their sum then determines a
+chamber containing both in its closure.
+
+Put an edge between $c$ and $\sg_\alpha c\ne c$ when $k_\alpha>0$.
+Let $d_a(c)$ be the graph distance to $a$, possibly infinite if some
+multiplicities vanish. For $z$ near $m$ define $A_a^a(z)=1$ and,
+in order of increasing finite positive distance, set
+\begin{equation}\label{coef}
+ A_c^a(z)=\frac{1}{\delta_c(z)}
+   \sum_{\substack{\alpha\in R_+\\d_a(\sg_\alpha c)=d_a(c)-1}}
+             k_\alpha A_{\sg_\alpha c}^a(z).
+\end{equation}
+All these functions are smooth and strictly positive on a sufficiently
+small ball about $m$.
+
+\begin{lemma}\label{orbit}
+Write $H_c(t,z)=e^{-t\ip{a}{z}}E(tc,z)$. Uniformly for $z$ in a fixed
+sufficiently small ball about $m$, as $t\to\infty$,
+\begin{align}
+ \frac{H_c(t,z)}{H_a(t,z)}
+   &=t^{-d_a(c)}\left(A_c^a(z)+O(t^{-1})\right)
+              &&(d_a(c)<\infty),                         \label{dist}\\
+ H_a(t,z)/H_a(t,m)&=1+O(|z-m|),\qquad H_a(t,m)\ge c_0 t^{-\gamma}.
+                                                            \label{reg}
+\end{align}
+For infinite distance the ratio in \eqref{dist} is exponentially small.
+\end{lemma}
+
+\begin{proof}
+We use two classical properties of $E$. The first is the integral
+representation \cite{R}
+\[
+ E(ta,z)=\int_{\operatorname{conv}(Wa)} e^{t\ip{y}{z}}\mu_a(\dd y)
+\]
+for a probability $\mu_a$. The second is the radial differential
+system, as in the asymptotic analysis of \cite{RdJ}. For the real
+arguments used here it reads
+\begin{equation}\label{system}
+ H_c'=-\delta_c(z)H_c+
+        \frac1t\sum_{\alpha\in R_+} k_\alpha(H_{\sg_\alpha c}-H_c).
+\end{equation}
+Indeed apply the defining Dunkl equations in the first variable in
+the direction $c$ at $tc$. Roots perpendicular to $c$ make zero
+contribution. Reflection paths are also used in the two-sided heat
+kernel bounds of \cite{DH}. We need the relative coefficients in
+\eqref{dist} to distinguish the masses of different centers.
+
+By \eqref{gap} and convexity,
+$|\ip{a-y}{z-m}|\le C|z-m|\ip{a-y}{m}$ throughout the convex hull.
+Hence $H_a(t,z)$ lies between $H_a((1\pm C|z-m|)t,m)$ by the integral
+representation. Also $-\gamma/t\le\partial_t\log H_a(t,z)\le0$,
+by \eqref{system} and the same representation. This proves
+\eqref{reg} and gives $H_a(t,z)\ge c_1 t^{-\gamma}$ locally uniformly.
+
+For the other states the gaps are at least some $\eta>0$ in the ball.
+Disconnected components away from $a$ have sums decaying at least as
+$e^{-\eta t}$ by \eqref{system} and symmetry of the edge rates. For
+$j\ge1$ sum the equations over finite distances at least $j$, denoting
+that sum of the functions by $S_j$. Since a reflection changes distance
+by at most one,
+\[
+ S_j'\le-\eta S_j+\frac{\gamma}{t}
+                   \sum_{d_a(c)=j-1} H_c .
+\]
+All $H_c$ lie in $[0,1]$ by the integral representation and \eqref{gap}.
+Integrating from $t/2$ to $t$ gives by induction
+$S_j=O(t^{-j}H_a(t,z))$, since
+$H_a(s,z)/H_a(t,z)\le(t/s)^\gamma$ for $s\le t$, and the initial term
+is exponentially small.
+
+Finally for $d_a(c)=j\ge1$ integrate the individual equation with
+integrating factor $e^{\delta_c(z)t}t^\gamma$. Apart from an exponentially
+small initial term, the result is
+\[
+ \int_{t/2}^t e^{-\delta_c(z)(t-s)}(s/t)^\gamma
+        \sum_{\alpha\in R_+}k_\alpha H_{\sg_\alpha c}(s,z)\,
+                                  \frac{\dd s}{s}.
+\]
+Terms of distance at least $j$ contribute $O(t^{-j-1}H_a(t,z))$.
+For the terms of distance $j-1$ insert \eqref{dist} inductively.
+Replacing $H_a(s,z)$ by $H_a(t,z)$ and powers of $s/t$ by one costs
+relative order $O(1/t)$, since the relative errors are bounded by
+$C(t-s)/t$ on this interval. The integral of the exponential gives
+$1/\delta_c(z)$ up to exponential error. This proves \eqref{coef}
+and \eqref{dist}.
+\end{proof}
+
+\section{The law at a moving starting point}
+
+For the Dunkl process take arbitrary vectors $u,v$ and let $a,b$ be
+their respective representatives in $C$ for the positive multiplicities.
+As above $m=a+b$. For each distinct point $gm\in Wm$ use the numbers
+\[
+ D_g=d_a(g^{-1}u)+d_b(g^{-1}v),\qquad
+ C_g=A_{g^{-1}u}^a(m) A_{g^{-1}v}^b(m).
+\]
+These numbers are independent of the representative $g$, since any
+element fixing $m$ fixes both $a,b$ by \eqref{gap}, and preserves the
+two weighted graphs and their gaps at $m$. Write $D_*=\min_g D_g$.
+
+\begin{theorem}\label{mixture}
+For the Dunkl process,
+\begin{equation}\label{mix}
+ \left\|\Law(X_T^{Tu,v})-
+ \sum_{D_g=D_*}\frac{C_g}{\sum_{D_f=D_*} C_f}
+         \Law\big(Tgm+\sqrt T\,g Z^m_1\big)\right\|_{\TV}
+     =O(T^{-1/2}),
+\end{equation}
+where each sum runs over distinct orbit points.
+\end{theorem}
+
+\begin{proof}
+By \eqref{dens} the density of $X_T^{Tu,v}/T$ is proportional to
+\begin{equation}\label{prod}
+ e^{-T|y|^2/2}w(y) E(Tu,y)E(Tv,y).
+\end{equation}
+For $y=gz$ with $z\in C$, the two kernels are bounded above by
+$e^{T\ip{a}{z}}$ and $e^{T\ip{b}{z}}$, respectively, by the integral
+representation. After removing the constant $e^{T|m|^2/2}$ this gives
+the bound $w(y)e^{-T|z-m|^2/2}$. Hence outside disjoint fixed small
+balls about the points of $Wm$ the integral after this removal is
+exponentially small.
+
+In the ball at $gm$, put $y=gz$ with $z=m+\zeta/\sqrt T$.
+Here $z$ need not be in $C$. By invariance of $E$ under simultaneous
+reflections, Lemma~\ref{orbit} applied twice gives
+\begin{align*}
+ E(Tu,gz)E(Tv,gz)
+  &=e^{T\ip{m}{z}} B_T\,T^{-D_g}
+       \left(C_g+O\left(T^{-1}+|\zeta|/\sqrt T\right)\right),\\
+ B_T&=e^{-T|m|^2}E(Ta,m)E(Tb,m)\ge c T^{-2\gamma}.
+\end{align*}
+Furthermore, with $\gamma_m=\sum_{\alpha\in R_m\cap R_+} k_\alpha$,
+\[
+ w(gz)=T^{-\gamma_m} w_m(\zeta)
+  \left(\prod_{\alpha\in R_+\setminus R_m}|\ip{\alpha}{m}|^{2k_\alpha}\right)
+    \big(1+O(|\zeta|/\sqrt T)\big).
+\]
+After the change of variables the common factors are independent of
+$g$. The remaining densities are $T^{-D_g}$ times
+$e^{-|\zeta|^2/2}w_m(\zeta)$ multiplied by $C_g$ with integrated
+error $O(T^{-1/2})$ inside this factor. Extending the Gaussian tails
+costs exponentially little. All common factors after the earlier
+exponential removal are bounded below by a negative power of $T$ up
+to a constant. Normalizing and discarding the distances larger than
+$D_*$ proves \eqref{mix}, since the discarded mass is $O(T^{-1})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{common}]
+If $u,v$ share a closed chamber, there is a unique orbit point with
+$D_g=0$, namely $u+v$. The corresponding rotated subsystem has roots
+perpendicular to $u+v$. Otherwise $|u+v|<|m|$ by the inner product
+criterion preceding Lemma~\ref{orbit}. Every center in \eqref{mix}
+is then a positive distance from $u+v$ on the scale $T$. This proves
+both Dunkl assertions.
+
+For the Bessel process use $a=u,b=v$ in the original chamber and replace
+$E$ by $J$ in \eqref{prod} on $C$. The same global bound now leaves
+only a ball about $m$. In that ball the average of $E(Tc,z)$ over
+$c\in Wa$ is $E(Ta,z)(1+O(T^{-1}))/|Wa|$ by Lemma~\ref{orbit},
+also when some multiplicities vanish. The same holds for $b$.
+The rescaled chamber in that ball is exactly $C_m$ intersected with
+the rescaled ball. The same integration gives \eqref{move}.
+\end{proof}
+
+\begin{example}
+In dimension one with $k>0$ take $u=A>0$, $v=-B<0$. The two centers
+are $T(A+B)$ and $-T(A+B)$. The positive center has coefficient
+$k/(2B(A+B))$ and the negative one $k/(2A(A+B))$.
+Thus the weights are $A/(A+B)$ and $B/(A+B)$, respectively, with
+standard Gaussian fluctuations at each center. This specifies the two
+masses in the opposite-chamber example of \cite{V}.
+\end{example}
+
+\section{Squares on a wall}\label{example}
+
+In the Bessel case \eqref{residual} yields
+$|Z_1^v|^2\sim\chi^2_{d+2\gamma_v}$ by polar integration. A statement
+about the separate coordinates would be stronger. Consider the root
+system $\{\pm(e_1-e_2),\pm(e_1+e_2)\}$ in $\R^2$, chamber $y_1\ge |y_2|$,
+constant multiplicity $k>0$ and drift $(c,c)$ with $c>0$. Only the
+first pair of roots is perpendicular to the drift. By Theorem~\ref{tail}
+the limit of $(X_T^{x,\lambda}-T\lambda)/\sqrt T$ is
+\[
+ (Y_1,Y_2)=\frac{1}{\sqrt2}(G+D,G-D),
+ \qquad G\sim N(0,1),\quad D\ge0,\quad D^2\sim\chi^2_{2k+1},
+\]
+with independent $G,D$, by splitting the density in \eqref{residual}
+along and across the wall. In particular
+\[
+ \E Y_1^2=k+1,\qquad \Var(Y_1^2)=3k+2.
+\]
+Convolution with the normal density gives $Y_1$ a continuous strictly
+positive density at zero. If $Y_1^2$ were gamma distributed, its density
+of order $x^{-1/2}$ at zero would force shape $1/2$. Its variance would
+then be $2(k+1)^2$, which differs from $3k+2$ for every $k>0$.
+This rules out a multivariate chi-square interpretation requiring
+chi-square or scaled chi-square marginals in the given coordinates.
+The squared norm and, in this example, the squares in coordinates
+adapted to the wall do have chi-square laws.
+
+\begin{thebibliography}{9}
+\bibitem{DH}
+J.~Dziuba\'nski and A.~Hejna,
+\href{https://doi.org/10.1007/s00526-022-02370-w}{Upper and lower bounds for the Dunkl heat kernel},
+\emph{Calc. Var. Partial Differential Equations} \textbf{62} (2023), Paper No.~25.
+
+\bibitem{GY}
+L.~Gallardo and M.~Yor,
+\href{https://doi.org/10.1007/s00440-004-0399-y}{Some new examples of Markov processes which enjoy the time-inversion property},
+\emph{Probab. Theory Related Fields} \textbf{132} (2005), 150--162.
+
+\bibitem{R}
+M.~R\"osler,
+\href{https://doi.org/10.1215/S0012-7094-99-09813-7}{Positivity of Dunkl's intertwining operator},
+\emph{Duke Math. J.} \textbf{98} (1999), 445--463.
+
+\bibitem{RdJ}
+M.~R\"osler and M.~de Jeu,
+\href{https://doi.org/10.1006/jath.2002.3722}{Asymptotic analysis for the Dunkl kernel},
+\emph{J. Approx. Theory} \textbf{119} (2002), 110--126.
+
+\bibitem{V0}
+M.~Voit, \href{https://arxiv.org/abs/2512.10625}{Bessel and Dunkl processes with drift},
+preprint, arXiv:2512.10625 (2025).
+
+\bibitem{V}
+M.~Voit, \href{https://arxiv.org/abs/2609.10040}{A central limit theorem for Bessel and Dunkl processes with drift},
+preprint, arXiv:2609.10040 (2026).
+\end{thebibliography}
+\end{document}
