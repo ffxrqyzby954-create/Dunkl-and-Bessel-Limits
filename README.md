@@ -21,7 +21,7 @@ The paper computes the first correction and the leading probability of a late de
 - Theorem 4.1 gives all limiting centers and weights for the Dunkl process across different chambers. The weights come from shortest paths on finite reflection orbits.
 - Section 5 distinguishes the chi-square law of the squared norm from the proposed interpretation in terms of coordinate squares. A two-dimensional example gives a coordinate whose square has no gamma law.
 
-This is an AI-assisted, unrefereed proof. Independent checks of the local change of measure and the orbit coefficients are welcome.
+This proof has not been peer reviewed. Independent checks of the local change of measure and the orbit coefficients are welcome.
 
 Build with `latexmk -pdf Dunkl_Limits.tex` using TeX Live.
 
